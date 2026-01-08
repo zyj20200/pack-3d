@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 装箱可视化</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>3D 装箱系统登录</h2>
+            <div class="input-group">
+                <label>用户名</label>
+                <input type="text" id="login-user" placeholder="默认: admin">
+            </div>
+            <div class="input-group">
+                <label>密码</label>
+                <input type="password" id="login-pass" placeholder="">
+            </div>
+            <button id="login-btn">登录</button>
+            <p id="login-error" style="color: #ff4444; margin-top: 10px; display: none;"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h1>3D 装箱配置</h1>
+            
+            <div class="sidebar-scroll-content">
+                <div class="panel stats" id="stats-panel" style="display: none;">
+                    <h2>统计结果</h2>
+                    <p>占用率: <span id="occupancy-rate">0%</span></p>
+                    <p>已装入数量: <span id="packed-count">0</span> / <span id="total-count">0</span></p>
+                    <p>剩余体积: <span id="remaining-volume">0</span></p>
+                    <div id="packed-details"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>容器尺寸</h2>
+                    <div class="input-group">
+                        <label>长: <input type="number" id="containerL" value="100"></label>
+                        <label>宽: <input type="number" id="containerW" value="100"></label>
+                        <label>高: <input type="number" id="containerH" value="100"></label>
+                    </div>
+                    <div class="input-group">
+                        <label>限高: <input type="number" id="maxStackingH" value="100" title="最大堆叠高度，不能超过容器高度"></label>
+                    </div>
+                </div>
+
+                <div class="panel box-section">
+                    <h2>箱子列表</h2>
+                    <div id="box-list">
+                        <!-- Boxes will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button id="add-box-btn" style="flex: 1;">+ 添加类型</button>
+                    <button id="random-box-btn" style="flex: 1; background: #fff7e6; color: #fa8c16; border: 1px dashed #fa8c16;">🎲 随机生成</button>
+                </div>
+                <button id="calculate-btn" class="primary-btn">开始计算与装箱</button>
+            </div>
+        </div>
+        <div class="main-view">
+            <div id="canvas-container"></div>
+            <div class="controls-hint">
+                左键旋转 | 右键平移 | 滚轮缩放
+            </div>
+            <div id="tooltip" class="tooltip" style="display: none;"></div>
+        </div>
+    </div>
+
+    <template id="box-template">
+        <div class="box-item">
+            <div class="box-header">
+                <span class="box-title">箱子类型</span>
+                <button class="remove-box-btn">×</button>
+            </div>
+            <div class="input-group">
+                <label>长<input type="number" class="box-l" value="20"></label>
+                <label>宽<input type="number" class="box-w" value="20"></label>
+                <label>高<input type="number" class="box-h" value="20"></label>
+            </div>
+            <div class="input-group">
+                <label>数量<input type="number" class="box-q" value="5"></label>
+                <label>优先级<input type="number" class="box-p" value="1" min="1" step="0.1"></label>
+                <label>颜色<input type="color" class="box-color" value="#ff0000" style="height: 27px; padding: 2px;"></label>
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="client.js"></script>
+</body>
+</html>

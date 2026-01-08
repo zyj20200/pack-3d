@@ -1,0 +1,326 @@
+:root {
+    --bg-color: #f0f2f5;
+    --sidebar-bg: #ffffff;
+    --text-color: #333;
+    --border-color: #ddd;
+    --primary-color: #1890ff;
+    --danger-color: #ff4d4f;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    height: 100%;
+}
+
+.sidebar {
+    width: 350px;
+    min-width: 350px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+    z-index: 10;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text-color);
+    padding: 20px;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.sidebar-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    background: #fff;
+    flex-shrink: 0;
+    z-index: 20;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 5px;
+}
+
+.panel {
+    background: #fff;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.input-group label {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    color: #666;
+    min-width: 0;
+    gap: 2px;
+}
+
+.input-group input {
+    padding: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.box-item {
+    background: #f9f9f9;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.box-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.remove-box-btn {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.remove-box-btn:hover {
+    color: var(--danger-color);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+#add-box-btn {
+    width: 100%;
+    background: #e6f7ff;
+    color: var(--primary-color);
+    border: 1px dashed var(--primary-color);
+}
+
+#add-box-btn:hover {
+    background: #bae7ff;
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+.primary-btn:hover {
+    background: #40a9ff;
+}
+
+.main-view {
+    flex: 1;
+    position: relative;
+    background: #222;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+}
+
+.controls-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.stats p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.stats span {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    padding: 4px;
+}
+
+.stat-list li {
+    background: #f9f9f9;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.stat-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-info {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.stat-badge {
+    color: white !important;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+
+.stat-badge.success {
+    background-color: #52c41a;
+}
+
+.stat-badge.warning {
+    background-color: #faad14;
+}
+
+/* Login Overlay Styles */
+#login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex; /* Hide this eventually via JS */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.login-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.login-box h2 {
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.login-box .input-group {
+    margin-bottom: 1rem;
+    display: block; /* Override global flex style */
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Fix padding issue */
+}
+
+#login-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+#login-btn:hover {
+    background: #40a9ff;
+}
