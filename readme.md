@@ -4,7 +4,7 @@
 
 项目核心采用启发式算法（Heuristic Algorithm），支持箱子旋转、优先级排序以及重力支撑约束。
 
-![Icon](public/favicon.svg)
+![home](/images/home.png)
 
 ## ✨ 主要功能
 
